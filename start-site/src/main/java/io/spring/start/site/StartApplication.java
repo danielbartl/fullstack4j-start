@@ -54,7 +54,8 @@ public class StartApplication {
 	@Bean
 	public StartInitializrMetadataUpdateStrategy initializrMetadataUpdateStrategy(RestClient.Builder restClientBuilder,
 			JsonMapper jsonMapper) {
-		RestClient restClient = restClientBuilder.defaultHeader(HttpHeaders.USER_AGENT, "start.fullstack4j.dev").build();
+		RestClient restClient = restClientBuilder.defaultHeader(HttpHeaders.USER_AGENT, "start.fullstack4j.dev")
+			.build();
 		return new StartInitializrMetadataUpdateStrategy(restClient, jsonMapper);
 	}
 

@@ -1,0 +1,27 @@
+package {{packageName}};
+
+{{#configuration}}
+import dev.jbaby.fullstack4j.springboot.test.{{configuration}};
+{{/configuration}}
+import dev.jbaby.wicket.springboot.test.WicketTest;
+import org.apache.wicket.util.tester.WicketTester;
+import org.junit.jupiter.api.Test;
+{{#configuration}}
+import org.springframework.context.annotation.Import;
+{{/configuration}}
+
+/// The start page belongs to no component. With each component, add a check that
+/// it links to the component's path, and a test that opens that path.
+@WicketTest
+{{#configuration}}
+@Import({{configuration}}.class)
+{{/configuration}}
+class StartPageTests {
+
+    @Test
+    void rendersTheStartPage(WicketTester tester) {
+        tester.startPage(StartPage.class);
+
+        tester.assertRenderedPage(StartPage.class);
+    }
+}

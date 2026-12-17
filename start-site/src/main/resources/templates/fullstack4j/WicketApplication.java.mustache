@@ -1,0 +1,35 @@
+package {{packageName}};
+
+{{#oat}}
+import dev.jbaby.wicket.oat.WicketOats;
+{{/oat}}
+{{#shadwick}}
+import dev.jbaby.shadwick.Shadwick;
+{{/shadwick}}
+import org.apache.wicket.Page;
+import org.apache.wicket.protocol.http.WebApplication;
+import org.springframework.stereotype.Component;
+
+/// Mounts no page itself: each component's boundary contributes a `WicketMounts`
+/// bean, so the root package depends on no component.
+@Component
+public class WicketApplication extends WebApplication {
+
+    @Override
+    public Class<? extends Page> getHomePage() {
+        return StartPage.class;
+    }
+{{#ui}}
+
+    @Override
+    protected void init() {
+        super.init();
+{{#oat}}
+        WicketOats.install(this);
+{{/oat}}
+{{#shadwick}}
+        Shadwick.install(this);
+{{/shadwick}}
+    }
+{{/ui}}
+}

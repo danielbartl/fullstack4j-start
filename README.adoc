@@ -12,25 +12,36 @@ Starter], in a Wicket-orange UI. Generated projects build with Maven by default.
 The fork deliberately stays close to upstream, so that new Spring Boot versions and fixes keep
 arriving through regular merges:
 
-* `start-site/src/main/resources/application.yml`: the fullstack4j entry in a group of its own
-  at the top, the Apache Wicket entry at the top of the "Web" group, and Maven instead of
-  Gradle as the default project type. All are marked with a `fullstack4j` comment or sit next
-  to one.
-* `start-site/src/main/java/.../extension/dependency/fullstack4j`: fullstack4j projects get
-  the test starter, `fullstack4j-spring-boot-starter-test`, and a `Test<Application>` and
-  application test that run against `MongoDbReplicaSetConfiguration` (registered in
-  `META-INF/spring/...ProjectGenerationConfiguration.imports`). The wicket, data-mongodb,
-  modulith and testcontainers entries are dropped when fullstack4j is selected, since it
-  brings all four (`Fullstack4jProjectDescriptionCustomizer`, registered in
+* `start-site/src/main/resources/application.yml`: the `fullstack4j-dependencies` BOM, a group of
+  its own at the top with fullstack4j and its UI add-ons, Wicket Oat and Shadwick (Spring Boot
+  4.2 and later, versions from the BOM), the Apache Wicket entry at the top of the "Web" group,
+  and Maven instead of Gradle as the default project type. All are marked with a `fullstack4j`
+  comment or sit next to one.
+* `start-site/src/main/java/.../extension/dependency/fullstack4j` (registered in
+  `META-INF/spring/...ProjectGenerationConfiguration.imports`): fullstack4j projects get the
+  test starter, and Spring Data MongoDB or Spring Data JPA selects the persistence add-on:
+  Spring Modulith's event publication registry for that store, its Testcontainers module, the
+  PostgreSQL driver for JPA, and a `Test<Application>` and application test that run against
+  `MongoDbReplicaSetConfiguration` or `PostgreSqlConfiguration`. Java projects also get the root
+  package the fullstack4j skill builds business components into: `WicketApplication`, which
+  installs the UI add-on, a `StartPage`, the system doc in `package-info.java`, and
+  `ArchitectureTests`, `SpecTraceabilityTests` and `StartPageTests`. Their templates are in
+  `src/main/resources/templates/fullstack4j`; the first two are the skill's assets, so keep
+  them in step with https://github.com/danielbartl/fullstack4j-skill/tree/main/fullstack4j/assets[the
+  skill's]. `HELP.md` gets a fullstack4j section on installing the skill. The wicket, modulith
+  and testcontainers entries are dropped when fullstack4j is selected, since it replaces them
+  (`Fullstack4jProjectDescriptionCustomizer`, registered in
   `ProjectDescriptionCustomizerConfiguration`).
 * `start-site/src/main/java/.../extension/dependency/wicket`: Wicket projects get the
   starter's test starter, `wicket-spring-boot-starter-test` (registered in
-  `DependencyProjectGenerationConfiguration`), and a Java version of at most 25, as do
-  fullstack4j projects.
+  `DependencyProjectGenerationConfiguration`). With Spring Boot 4.2 they get Wicket 11 and at
+  least Java 21; before, Wicket 10.11 and at most Java 25. The same goes for fullstack4j
+  projects.
   `.../dependency/jobrunr` makes JobRunr projects run out of the box (registered in
   `META-INF/spring/...ProjectGenerationConfiguration.imports`).
 * `start-client`: the logo, colors, icons, social card, page metadata and links, and
-  fullstack4j and Wicket weighted first in the dependency search (`src/Extend.json`).
+  fullstack4j, its UI add-ons and Wicket weighted first in the dependency search
+  (`src/Extend.json`).
 * `Dockerfile` and `railway.json`: the container image and its Railway deployment.
 
 == Updating from upstream
