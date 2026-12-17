@@ -19,7 +19,10 @@ server:
     enabled: true
     mime-types: application/json,text/css,text/html
     min-response-size: 2048
-  forward-headers-strategy: none
+  request:
+    header:
+      forwarded:
+        strategy: none
 
 spring:
   cache:
@@ -67,13 +70,15 @@ initializr:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 4.0.4
           - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
-            version: 4.1.2
+            version: 4.1.6
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 4.2.0
       netflix-dgs:
         groupId: com.netflix.graphql.dgs
         artifactId: graphql-dgs-platform-dependencies
         versionProperty: netflix-dgs.version
         mappings:
-          - compatibilityRange: "[4.0.0,4.1.0-M1)"
+          - compatibilityRange: "[4.0.0,4.2.0-M1)"
             version: 11.1.0
       sentry:
         groupId: io.sentry
@@ -82,6 +87,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 8.27.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 8.68.0
       solace-spring-boot:
         groupId: com.solace.spring.boot
         artifactId: solace-spring-boot-bom
@@ -89,6 +96,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 3.0.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 3.1.1
       solace-spring-cloud:
         groupId: com.solace.spring.cloud
         artifactId: solace-spring-cloud-bom
@@ -96,15 +105,17 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 6.0.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 6.1.1
       spring-ai:
         groupId: org.springframework.ai
         artifactId: spring-ai-bom
         versionProperty: spring-ai.version
         mappings:
           - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 2.0.1
+            version: 2.0.3
           - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
-            version: 2.1.0-M1
+            version: 2.1.0
       spring-cloud:
         groupId: org.springframework.cloud
         artifactId: spring-cloud-dependencies
@@ -112,13 +123,9 @@ initializr:
         order: 50
         mappings:
           - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 2025.1.3
-          - compatibilityRange: "[4.2.0-M1,4.2.0-SNAPSHOT)"
-            version: 2026.0.0-M1
-          - compatibilityRange: "[4.2.0-SNAPSHOT,4.3.0-M1)"
-            version: 2026.0.0-SNAPSHOT
-            repositories:
-              - spring-snapshots
+            version: 2025.1.5
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 2026.0.0
       spring-cloud-azure:
         groupId: com.azure.spring
         artifactId: spring-cloud-azure-dependencies
@@ -126,6 +133,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 7.3.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 7.5.0
       spring-cloud-gcp:
         groupId: com.google.cloud
         artifactId: spring-cloud-gcp-dependencies
@@ -133,7 +142,9 @@ initializr:
         additionalBoms: [ spring-cloud ]
         mappings:
           - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 8.2.2
+            version: 8.4.1
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 9.0.0
       spring-cloud-services:
         groupId: io.pivotal.spring.cloud
         artifactId: spring-cloud-services-dependencies
@@ -142,6 +153,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.2.0-M1)"
             version: 4.4.1
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 4.5.0
       spring-grpc:
         groupId: org.springframework.grpc
         artifactId: spring-grpc-dependencies
@@ -165,8 +178,15 @@ initializr:
         artifactId: spring-shell-dependencies
         versionProperty: spring-shell.version
         mappings:
+          - compatibilityRange: "[4.0.0,4.3.0-M1)"
+            version: 4.0.4
+      stubborn-contract:
+        groupId: sh.stubborn
+        artifactId: stubborn-contract-dependencies
+        versionProperty: stubborn-contract.version
+        mappings:
           - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 4.0.2
+            version: 0.2.2
       tanzu-scg-extensions:
         groupId: com.vmware.tanzu.springcloudgateway.extensions
         artifactId: extensions-bom
@@ -181,20 +201,26 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 1.0.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 1.2.0
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 1.3.0
       timefold-solver:
         groupId: ai.timefold.solver
         artifactId: timefold-solver-bom
         versionProperty: timefold-solver.version
         mappings:
-          - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 2.7.0
+          - compatibilityRange: "[4.0.0,4.3.0-M1)"
+            version: 2.9.0
       vaadin:
         groupId: com.vaadin
         artifactId: vaadin-bom
         versionProperty: vaadin.version
         mappings:
           - compatibilityRange: "[4.1.0,4.2.0-M1)"
-            version: 25.3.3
+            version: 25.3.8
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 25.4.0
     platform:
       compatibilityRange: "4.0.0"
     repositories:
@@ -392,9 +418,9 @@ initializr:
           description: Provides an API and a Spring Data MongoDB implementation for managing user session information.
           groupId: org.mongodb
           artifactId: mongodb-spring-session
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           mappings:
-            - compatibilityRange: "[4.0.0,4.1.0-M1)"
+            - compatibilityRange: "[4.0.0,4.2.0-M1)"
               version: 4.0.0
               starter: false
           links:
@@ -410,12 +436,12 @@ initializr:
               href: https://docs.spring.io/spring-session/reference/
         - name: Spring Session for Hazelcast
           id: session-hazelcast
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           description: Provides an API and a Hazelcast implementation for managing user session information.
           groupId: com.hazelcast.spring
           artifactId: hazelcast-spring-session
           mappings:
-            - compatibilityRange: "[4.0.0,4.1.0-M1)"
+            - compatibilityRange: "[4.0.0,4.2.0-M1)"
               version: 4.0.0
               starter: false
           links:
@@ -473,7 +499,7 @@ initializr:
           artifactId: vaadin-spring-boot-starter
           description: The full-stack web app platform for Spring. Build views fully in Java with Flow, or in React using Hilla.
           bom: vaadin
-          compatibilityRange: "[4.1.0,4.2.0-M1)"
+          compatibilityRange: "[4.1.0,4.3.0-M1)"
           links:
             - rel: guide
               href: https://spring.io/guides/gs/crud-with-vaadin/
@@ -485,7 +511,7 @@ initializr:
           groupId: com.netflix.graphql.dgs
           artifactId: graphql-dgs-spring-graphql-starter
           description: Build GraphQL applications with Netflix DGS and Spring for GraphQL.
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           bom: netflix-dgs
           links:
             - rel: reference
@@ -497,10 +523,12 @@ initializr:
           groupId: io.github.wimdeblauwe
           artifactId: htmx-spring-boot
           description: Build modern user interfaces with the simplicity and power of hypertext.
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           mappings:
             - compatibilityRange: "[4.0.0,4.1.0-M1)"
               version: 5.1.0
+            - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+              version: 6.0.1
           links:
             - rel: reference
               href: https://github.com/wimdeblauwe/htmx-spring-boot
@@ -512,10 +540,12 @@ initializr:
           artifactId: springdoc-openapi-starter-webmvc-ui
           description: Add OpenAPI / Swagger documentation to web-based Spring applications.
           starter: true
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           mappings:
-            - compatibilityRange: "[4.0.0,4.2.0-M1)"
-              version: 3.1.0
+            - compatibilityRange: "[4.0.0,4.1.0-M1)"
+              version: 3.0.3
+            - compatibilityRange: "[4.1.0-M1,4.3.0-M1)"
+              version: 3.2.1
           links:
             - rel: reference
               href: https://springdoc.org/
@@ -555,10 +585,10 @@ initializr:
         - name: jte
           id: jte
           description: Secure and lightweight template engine for Java and Kotlin.
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           groupId: gg.jte
           artifactId: jte-spring-boot-starter-4
-          version: 3.2.4
+          version: 3.2.5
           links:
             - rel: reference
               href: https://jte.gg/
@@ -726,13 +756,15 @@ initializr:
               description: R2DBC Homepage
         - name: MyBatis Framework
           id: mybatis
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           description: Persistence framework with support for custom SQL, stored procedures and advanced mappings. MyBatis couples objects with stored procedures or SQL statements using a XML descriptor or annotations.
           groupId: org.mybatis.spring.boot
           artifactId: mybatis-spring-boot-starter
           mappings:
             - compatibilityRange: "[4.0.0,4.1.0-M1)"
               version: 4.0.1
+            - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+              version: 4.1.0
           links:
             - rel: guide
               href: https://github.com/mybatis/spring-boot-starter/wiki/Quick-Start
@@ -1086,7 +1118,7 @@ initializr:
         - name: Solace PubSub+
           bom: solace-spring-boot
           id: solace
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           description: Connect to a Solace PubSub+ Advanced Event Broker to publish, subscribe, request/reply and store/replay messages
           groupId: com.solace.spring.boot
           artifactId: solace-jms-spring-boot-starter
@@ -1162,7 +1194,7 @@ initializr:
           compatibilityRange: "[4.0.0,4.2.0-M1)"
           mappings:
             - compatibilityRange: "[4.0.0,4.2.0-M1)"
-              version: 9.0.0
+              version: 9.1.0
               groupId: org.jobrunr
               artifactId: jobrunr-spring-boot-4-starter
           links:
@@ -1183,7 +1215,7 @@ initializr:
           id: spring-shell
           groupId: org.springframework.shell
           artifactId: spring-shell-starter
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           description: Build command line applications with spring.
           bom: spring-shell
           links:
@@ -1223,6 +1255,16 @@ initializr:
             - rel: sample
               href: https://github.com/spring-projects/spring-grpc/tree/main/samples
               description: Various sample apps using Spring gRPC
+        - name: Stream Source [Experimental]
+          id: stream-source
+          groupId: io.spring.streamsource
+          artifactId: stream-source
+          version: 0.8.0
+          description: Building blocks for virtual-thread friendly data streaming.
+          starter: false
+          links:
+            - rel: reference
+              href: https://github.com/spring-projects-experimental/stream-source#overview
     - name: Ops
       content:
         - name: Spring Boot Actuator
@@ -1248,7 +1290,7 @@ initializr:
           groupId: de.codecentric
           artifactId: spring-boot-admin-starter-client
           description: Required for your application to register with a Codecentric's Spring Boot Admin Server instance.
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           bom: codecentric-spring-boot-admin
           links:
             - rel: reference
@@ -1258,7 +1300,7 @@ initializr:
           groupId: de.codecentric
           artifactId: spring-boot-admin-starter-server
           description: A community project to manage and monitor your Spring Boot applications. Provides a UI on top of the Spring Boot Actuator endpoints.
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           bom: codecentric-spring-boot-admin
           links:
             - rel: reference
@@ -1267,7 +1309,7 @@ initializr:
           id: sentry
           bom: sentry
           description: Application performance monitoring and error tracking that help software teams see clearer, solve quicker, and learn continuously.
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           groupId: io.sentry
           artifactId: sentry-spring-boot-4-starter
           links:
@@ -1407,6 +1449,29 @@ initializr:
           links:
             - rel: reference
               href: https://java.testcontainers.org/
+        - name: Stubborn Contract Verifier
+          bom: stubborn-contract
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          id: stubborn-contract-verifier
+          description: Moves TDD to the level of software architecture by enabling Consumer Driven Contract (CDC) development.
+          groupId: sh.stubborn
+          artifactId: stubborn-contract-starter-verifier
+          scope: test
+          links:
+            - rel: reference
+              href: https://docs.stubborn.sh/contract/
+        - name: Stubborn Contract Stub Runner
+          bom: stubborn-contract
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          id: stubborn-contract-stub-runner
+          description: Stub Runner for HTTP/Messaging based communication. Allows creating WireMock stubs from RestDocs tests.
+          groupId: sh.stubborn
+          artifactId: stubborn-contract-starter-stub-runner
+          scope: test
+          starter: false
+          links:
+            - rel: reference
+              href: https://docs.stubborn.sh/contract/reference/stub-runner.html
         - name: Embedded LDAP Server
           id: unboundid-ldap
           description: Provides a platform neutral way for running a LDAP server in unit tests.
@@ -1619,7 +1684,7 @@ initializr:
               href: https://docs.spring.io/spring-cloud-stream/reference/
     - name: VMware Tanzu Application Service
       bom: spring-cloud-services
-      compatibilityRange: "[4.0.0,4.2.0-M1)"
+      compatibilityRange: "[4.0.0,4.3.0-M1)"
       content:
         - name: Config Client (TAS)
           id: scs-config-client
@@ -1719,7 +1784,7 @@ initializr:
             - rel: reference
               href: https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/tanzu-spring-cloud-gateway-extensions/1-1-0/scg-extensions/transformation.html
     - name: VMware Tanzu Spring SDK
-      compatibilityRange: "[4.0.0,4.1.0-M1)"
+      compatibilityRange: "[4.0.0,4.3.0-M1)"
       content:
         - name: Tanzu Spring SDK [Enterprise]
           id: tanzu-spring-sdk
@@ -1727,6 +1792,7 @@ initializr:
           description: The Tanzu Spring SDK is a Spring Boot BOM with optional libraries for exposing observability and using OpenFeature based feature flags in Tanzu Platform.
           groupId: com.vmware.tanzu.spring
           artifactId: tanzu-spring-starter
+          starter: false
           facets:
             - tanzu-spring-enterprise
           links:
@@ -1734,7 +1800,7 @@ initializr:
               href: https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/tanzu-spring/commercial/spring-tanzu/tanzu-spring-sdk-getting-started.html
     - name: Microsoft Azure
       bom: spring-cloud-azure
-      compatibilityRange: "[4.0.0,4.1.0-M1)"
+      compatibilityRange: "[4.0.0,4.2.0-M1)"
       content:
         - name: Azure Support
           id: azure-support
@@ -1812,7 +1878,7 @@ initializr:
               description: Azure Storage Sample
     - name: Google Cloud
       bom: spring-cloud-gcp
-      compatibilityRange: "[4.0.0,4.2.0-M1)"
+      compatibilityRange: "[4.0.0,4.3.0-M1)"
       content:
         - name: Google Cloud Support
           id: cloud-gcp
@@ -1884,7 +1950,7 @@ initializr:
           bom: spring-ai
           links:
             - rel: reference
-              href: https://docs.spring.io/spring-ai/reference/api/bedrock-converse.html
+              href: https://docs.spring.io/spring-ai/reference/api/chat/bedrock-converse.html
         - name: Amazon Bedrock Knowledge Base
           id: spring-ai-vectordb-bedrock-knowledgebase
           group-id: org.springframework.ai
@@ -1893,7 +1959,7 @@ initializr:
           bom: spring-ai
           links:
             - rel: reference
-              href: https://docs.spring.io/spring-ai/reference/api/vectordbs/bedrock-knowledgebase.html
+              href: https://docs.spring.io/spring-ai/reference/api/vectordbs/bedrock-knowledge-base.html
         - name: DeepSeek
           id: spring-ai-deepseek
           group-id: org.springframework.ai
@@ -1911,7 +1977,7 @@ initializr:
           bom: spring-ai
           links:
             - rel: reference
-              href: https://docs.spring.io/spring-ai/reference/api/speech/elevenlabs-speech.html
+              href: https://docs.spring.io/spring-ai/reference/api/audio/speech/elevenlabs-speech.html
         - name: Google GenAI
           id: spring-ai-google-genai
           group-id: org.springframework.ai
@@ -1929,7 +1995,36 @@ initializr:
           bom: spring-ai
           links:
             - rel: reference
-              href: https://docs.spring.io/spring-ai/reference/api/embeddings/google-genai-embeddings.html
+              href: https://docs.spring.io/spring-ai/reference/api/embeddings/google-genai-embeddings-text.html
+        - name: Google GenAI Image
+          id: spring-ai-google-genai-image
+          group-id: org.springframework.ai
+          artifact-id: spring-ai-starter-model-google-genai-image
+          description: Spring AI support for Google GenAI (Gemini) image generation models.
+          bom: spring-ai
+          links:
+            - rel: reference
+              href: https://docs.spring.io/spring-ai/reference/api/image/google-genai-image.html
+        - name: Google GenAI Text-to-Speech
+          id: spring-ai-google-genai-tts
+          group-id: org.springframework.ai
+          artifact-id: spring-ai-starter-model-google-genai-tts
+          compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+          description: Spring AI support for Google GenAI (Gemini) text-to-speech models.
+          bom: spring-ai
+          links:
+            - rel: reference
+              href: https://docs.spring.io/spring-ai/reference/api/audio/speech/google-genai-speech.html
+        - name: Google GenAI Transcription
+          id: spring-ai-google-genai-transcription
+          group-id: org.springframework.ai
+          artifact-id: spring-ai-starter-model-google-genai-transcription
+          compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+          description: Spring AI support for Google GenAI (Gemini) audio transcription models.
+          bom: spring-ai
+          links:
+            - rel: reference
+              href: https://docs.spring.io/spring-ai/reference/api/audio/transcriptions/google-genai-transcriptions.html
         - name: Apache Cassandra Vector Database
           id: spring-ai-vectordb-cassandra
           group-id: org.springframework.ai
@@ -2008,13 +2103,27 @@ initializr:
           artifact-id: mcp-server-security
           description: Provides security for Spring AI's MCP server and client, and for the OAuth2 Authorization Server.
           starter: false
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           mappings:
-            - compatibilityRange: "[4.0.0,4.2.0-M1)"
-              version: 0.1.14
+            - compatibilityRange: "[4.0.0,4.3.0-M1)"
+              version: 0.1.15
           links:
             - rel: reference
               href: https://github.com/spring-ai-community/mcp-security?tab=readme-ov-file#mcp-security
+        - name: Spring AI Agent [Experimental]
+          id: spring-ai-agent
+          group-id: org.springframework.experimental.ai
+          artifact-id: spring-ai-agent
+          description: Agentic abstraction for Spring AI.
+          bom: spring-ai
+          starter: false
+          compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+          mappings:
+            - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+              version: 0.8.0
+          links:
+            - rel: reference
+              href: https://github.com/spring-projects-experimental/spring-ai-agent#spring-ai-agent
         - name: Milvus Vector Database
           id: spring-ai-vectordb-milvus
           group-id: org.springframework.ai
@@ -2141,6 +2250,16 @@ initializr:
           links:
             - rel: reference
               href: https://docs.spring.io/spring-ai/reference/api/chat-memory.html
+        - name: JDBC AI Session Repository
+          id: spring-ai-session-jdbc
+          group-id: org.springframework.ai
+          artifact-id: spring-ai-starter-model-session-jdbc
+          compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+          description: Spring AI support for JDBC based session memory.
+          bom: spring-ai
+          links:
+            - rel: reference
+              href: https://docs.spring.io/spring-ai/reference/api/session/jdbc.html
         - name: Oracle Vector Database
           id: spring-ai-vectordb-oracle
           group-id: org.springframework.ai
@@ -2194,7 +2313,7 @@ initializr:
           bom: spring-ai
           links:
             - rel: reference
-              href: https://docs.spring.io/spring-ai/reference/api/vectordbs/s3.html
+              href: https://docs.spring.io/spring-ai/reference/api/vectordbs/s3-vector-store.html
         - name: MariaDB Vector Database
           id: spring-ai-vectordb-mariadb
           group-id: org.springframework.ai
@@ -2213,6 +2332,16 @@ initializr:
           links:
             - rel: reference
               href: https://docs.spring.io/spring-ai/reference/api/image/stabilityai-image.html
+        - name: System One
+          id: spring-ai-systemone
+          group-id: org.springframework.ai
+          artifact-id: spring-ai-starter-model-systemone
+          compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+          description: Spring AI support for System One decision models (classification with probabilities).
+          bom: spring-ai
+          links:
+            - rel: reference
+              href: https://docs.spring.io/spring-ai/reference/api/decision/systemone-decision.html
         - name: Transformers (ONNX) Embeddings
           id: spring-ai-transformers
           group-id: org.springframework.ai
@@ -2304,7 +2433,7 @@ initializr:
               href: https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html
         - name: Timefold Solver
           id: timefold-solver
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           groupId: ai.timefold.solver
           artifactId: timefold-solver-spring-boot-starter
           description: AI solver to optimize operations and scheduling.
@@ -2392,9 +2521,12 @@ initializr:
       id: yaml
       default: false
   bootVersions:
-    - name: 4.0.0
-      id: 4.0.0
+    - name: 4.1.2
+      id: 4.1.2
       default: true
+    - name: 4.0.9
+      id: 4.0.9
+      default: false
 
 ---
 

@@ -1,5 +1,6 @@
 /*
- * Copyright 2012 - present the original author or authors.
+ * Copyright and licensing information for this source code can be found in
+ * the NOTICE and LICENSE files distributed with this project.
  */
 
 package io.spring.start.site.extension.dependency.okta;
@@ -18,7 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class OktaHelpDocumentCustomizerTests extends AbstractExtensionTests {
 
-	private static final SupportedBootVersion BOOT_VERSION = SupportedBootVersion.latest();
+	private static final SupportedBootVersion BOOT_VERSION = SupportedBootVersion.V4_1;
 
 	@Test
 	void linksAddedToHelpDocumentForGradleBuild() {

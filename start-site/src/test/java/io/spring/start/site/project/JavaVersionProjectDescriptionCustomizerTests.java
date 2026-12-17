@@ -1,5 +1,6 @@
 /*
- * Copyright 2012 - present the original author or authors.
+ * Copyright and licensing information for this source code can be found in
+ * the NOTICE and LICENSE files distributed with this project.
  */
 
 package io.spring.start.site.project;
@@ -55,7 +56,7 @@ class JavaVersionProjectDescriptionCustomizerTests extends AbstractExtensionTest
 		request.setLanguage(KotlinLanguage.ID);
 		assertHelpDocument(request).lines()
 			.containsSubsequence("# Read Me First",
-					"* The JVM level was changed to '25' as the Kotlin version does not support a later Java version yet.");
+					"* The JVM level was changed to '26' as the Kotlin version does not support a later Java version yet.");
 	}
 
 	@Test
