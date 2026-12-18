@@ -43,11 +43,23 @@ class WicketJavaVersionProjectDescriptionCustomizerTests extends AbstractExtensi
 					"* The JVM level was changed to '21' as Apache Wicket 11 requires Java 21 or later.");
 	}
 
-	@Test
-	void javaBelow21IsRaisedTo21WithFullstack4j() {
+	@ParameterizedTest
+	@ValueSource(strings = { "17", "21" })
+	void javaBelow25IsRaisedTo25WithFullstack4j(String jvmVersion) {
 		ProjectRequest request = createProjectRequest(WICKET_11, "fullstack4j");
-		request.setJavaVersion("17");
-		assertThat(mavenPom(request)).hasProperty("java.version", "21");
+		request.setJavaVersion(jvmVersion);
+		assertThat(mavenPom(request)).hasProperty("java.version", "25");
+		assertThat(helpDocument(request)).lines()
+			.containsSubsequence("# Read Me First",
+					"* The JVM level was changed to '25' as fullstack4j requires Java 25 or later.");
+	}
+
+	@ParameterizedTest
+	@ValueSource(strings = { "25", "27" })
+	void javaFrom25IsLeftAsIsWithFullstack4j(String jvmVersion) {
+		ProjectRequest request = createProjectRequest(WICKET_11, "fullstack4j");
+		request.setJavaVersion(jvmVersion);
+		assertThat(mavenPom(request)).hasProperty("java.version", jvmVersion);
 	}
 
 	@ParameterizedTest

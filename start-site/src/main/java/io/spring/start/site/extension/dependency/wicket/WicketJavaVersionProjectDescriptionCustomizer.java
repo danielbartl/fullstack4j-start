@@ -20,7 +20,9 @@ import io.spring.start.site.project.JavaVersionProjectDescriptionCustomizer;
  * Fits the Java version of projects that depend on Apache Wicket, directly or through
  * fullstack4j, to the Wicket version they get. From Spring Boot 4.2 on, the Wicket Spring
  * Boot Starter brings Wicket 11, which needs Java 21, so an older version is raised to
- * 21. Before, it brings Wicket 10.11, which cannot create its {@code @SpringBean} proxies
+ * 21. The fullstack4j starter needs Java 25, the first LTS release with the Markdown
+ * Javadoc its specs are written in, so there an older version is raised to 25. Before
+ * Spring Boot 4.2, Wicket is 10.11, which cannot create its {@code @SpringBean} proxies
  * on Java 26 or later, where ByteBuddy may no longer define classes through
  * {@code Unsafe}, so a newer version is lowered to 25.
  *
@@ -31,6 +33,8 @@ public class WicketJavaVersionProjectDescriptionCustomizer implements ProjectDes
 	private static final VersionRange WICKET_11 = VersionParser.DEFAULT.parseRange("4.2.0-M1");
 
 	private static final int WICKET_11_MIN_JAVA_VERSION = 21;
+
+	private static final int FULLSTACK4J_MIN_JAVA_VERSION = 25;
 
 	private static final int WICKET_10_MAX_JAVA_VERSION = 25;
 
@@ -51,7 +55,13 @@ public class WicketJavaVersionProjectDescriptionCustomizer implements ProjectDes
 		}
 		Version bootVersion = description.getPlatformVersion();
 		if (bootVersion != null && WICKET_11.match(bootVersion)) {
-			if (javaGeneration < WICKET_11_MIN_JAVA_VERSION) {
+			if (dependencyIds.contains("fullstack4j")) {
+				if (javaGeneration < FULLSTACK4J_MIN_JAVA_VERSION) {
+					changeJavaVersion(description, FULLSTACK4J_MIN_JAVA_VERSION,
+							"as fullstack4j requires Java 25 or later.");
+				}
+			}
+			else if (javaGeneration < WICKET_11_MIN_JAVA_VERSION) {
 				changeJavaVersion(description, WICKET_11_MIN_JAVA_VERSION,
 						"as Apache Wicket 11 requires Java 21 or later.");
 			}

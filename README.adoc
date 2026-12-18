@@ -35,8 +35,8 @@ arriving through regular merges:
 * `start-site/src/main/java/.../extension/dependency/wicket`: Wicket projects get the
   starter's test starter, `wicket-spring-boot-starter-test` (registered in
   `DependencyProjectGenerationConfiguration`). With Spring Boot 4.2 they get Wicket 11 and at
-  least Java 21; before, Wicket 10.11 and at most Java 25. The same goes for fullstack4j
-  projects.
+  least Java 21; before, Wicket 10.11 and at most Java 25. fullstack4j projects get at least
+  Java 25, for the Markdown Javadoc their specs are written in.
   `.../dependency/jobrunr` makes JobRunr projects run out of the box (registered in
   `META-INF/spring/...ProjectGenerationConfiguration.imports`).
 * `start-client`: the logo, colors, icons, social card, page metadata and links, and
