@@ -1,5 +1,6 @@
 /*
- * Copyright 2012 - present the original author or authors.
+ * Copyright and licensing information for this source code can be found in
+ * the NOTICE and LICENSE files distributed with this project.
  */
 
 package io.spring.start.site.extension.dependency.sbom;
@@ -27,7 +28,7 @@ class SbomCycloneDxGradleBuildCustomizer implements BuildCustomizer<GradleBuild>
 
 	SbomCycloneDxGradleBuildCustomizer(ProjectDescription description) {
 		this.description = description;
-		this.pluginVersionMapping = new PluginVersionMapping("3.5.1");
+		this.pluginVersionMapping = new PluginVersionMapping("3.6.1");
 	}
 
 	@Override

@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  ~ Copyright 2012 - present the original author or authors.
-  -->
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
 		 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -10,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>4.1.0</version>
+		<version>4.2.0</version>
 	</parent>
 	<groupId>io.spring.start</groupId>
 	<artifactId>start-parent</artifactId>
@@ -20,7 +16,7 @@
 
 	<properties>
 		<disable.checks>false</disable.checks>
-		<spring-initializr.version>0.25.0-SNAPSHOT</spring-initializr.version>
+		<spring-initializr.version>0.26.0-SNAPSHOT</spring-initializr.version>
 		<spring-javaformat.version>0.0.48</spring-javaformat.version>
 	</properties>
 
@@ -75,7 +71,7 @@
 			<dependency>
 				<groupId>com.azure.spring</groupId>
 				<artifactId>spring-cloud-azure-dependencies</artifactId>
-				<version>7.0.0</version>
+				<version>7.5.0</version>
 				<type>pom</type>
 				<scope>import</scope>
 			</dependency>
@@ -132,6 +128,32 @@
 							<version>${spring-javaformat.version}</version>
 						</dependency>
 					</dependencies>
+				</plugin>
+				<plugin>
+					<groupId>org.apache.maven.plugins</groupId>
+					<artifactId>maven-resources-plugin</artifactId>
+					<executions>
+						<!-- Ship root LICENSE and NOTICE in META-INF of every jar -->
+						<execution>
+							<id>copy-legal-files</id>
+							<phase>process-resources</phase>
+							<goals>
+								<goal>copy-resources</goal>
+							</goals>
+							<configuration>
+								<outputDirectory>${project.build.outputDirectory}/META-INF</outputDirectory>
+								<resources>
+									<resource>
+										<directory>${maven.multiModuleProjectDirectory}</directory>
+										<includes>
+											<include>LICENSE</include>
+											<include>NOTICE</include>
+										</includes>
+									</resource>
+								</resources>
+							</configuration>
+						</execution>
+					</executions>
 				</plugin>
 				<plugin>
 					<groupId>com.github.eirslett</groupId>

@@ -1,5 +1,6 @@
 /*
- * Copyright 2012 - present the original author or authors.
+ * Copyright and licensing information for this source code can be found in
+ * the NOTICE and LICENSE files distributed with this project.
  */
 
 package io.spring.start.site.extension.dependency.graalvm;
@@ -111,7 +112,7 @@ class GraalVmHelpDocumentCustomizerTests extends AbstractExtensionTests {
 
 	@Test
 	void shouldHaveGraalVM25asBaselineWhenUsingBoot4() {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_0, "native");
+		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "native");
 		request.setType("maven-project");
 		assertHelpDocument(request).contains("GraalVM 25+ is required");
 	}

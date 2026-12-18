@@ -1,5 +1,6 @@
 /*
- * Copyright 2012 - present the original author or authors.
+ * Copyright and licensing information for this source code can be found in
+ * the NOTICE and LICENSE files distributed with this project.
  */
 
 package io.spring.start.site.extension.dependency.sbom;
@@ -35,9 +36,9 @@ class SbomCycloneDxGradleBuildCustomizerTests {
 
 	@ParameterizedTest
 	@CsvSource(textBlock = """
-			4.0.0,			3.5.1
-			4.1.0,			3.5.1
-			4.1.1-SNAPSHOT,	3.5.1
+			4.0.0,			3.6.1
+			4.1.0,			3.6.1
+			4.1.1-SNAPSHOT,	3.6.1
 			""")
 	void shouldUseCorrectPluginVersion(String bootVersion, String pluginVersion) {
 		GradleBuild gradleBuild = gradleBuildFor(bootVersion);

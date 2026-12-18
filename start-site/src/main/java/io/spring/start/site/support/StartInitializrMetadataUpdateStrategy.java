@@ -1,5 +1,6 @@
 /*
- * Copyright 2012 - present the original author or authors.
+ * Copyright and licensing information for this source code can be found in
+ * the NOTICE and LICENSE files distributed with this project.
  */
 
 package io.spring.start.site.support;
@@ -12,7 +13,7 @@ import io.spring.initializr.web.support.InitializrMetadataUpdateStrategy;
 import io.spring.initializr.web.support.SpringIoInitializrMetadataUpdateStrategy;
 import tools.jackson.databind.json.JsonMapper;
 
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 /**
  * An {@link InitializrMetadataUpdateStrategy} that performs additional filtering of
@@ -26,8 +27,8 @@ public class StartInitializrMetadataUpdateStrategy extends SpringIoInitializrMet
 
 	private static final Version MINIMUM_BOOT_VERSION = Version.parse("4.0.0");
 
-	public StartInitializrMetadataUpdateStrategy(RestTemplate restTemplate, JsonMapper jsonMapper) {
-		super(restTemplate, jsonMapper);
+	public StartInitializrMetadataUpdateStrategy(RestClient restClient, JsonMapper jsonMapper) {
+		super(restClient, jsonMapper);
 	}
 
 	@Override

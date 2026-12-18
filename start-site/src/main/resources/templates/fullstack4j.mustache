@@ -1,0 +1,30 @@
+### fullstack4j
+
+This project builds one business component per capability: a Spring Modulith module in
+boundary-control-entity shape, holding its Wicket pages, its logic, its {{persistence}} and its
+events, with its spec in its `package-info.java`. The root package is ready for the first one:
+`WicketApplication`, a `StartPage`, the system doc, and `ArchitectureTests` and
+`SpecTraceabilityTests`, which keep every component in shape and every requirement tested.
+
+With Claude Code, install the fullstack4j skill and let it declare and build the components:
+
+```
+claude plugin marketplace add danielbartl/fullstack4j-skill
+claude plugin install fullstack4j@fullstack4j
+{{#uiSkill}}
+claude plugin install {{uiSkill}}@fullstack4j
+{{/uiSkill}}
+```
+
+Then `/fullstack4j new <component>` writes a component's spec with you, and
+`/fullstack4j apply <component>` builds it until `./mvnw verify` is green.
+{{#noPersistence}}
+
+Without Spring Data MongoDB or Spring Data JPA there is no event publication registry, so
+components can't listen to each other's events yet: add one of them.
+{{/noPersistence}}
+{{#bothUi}}
+
+Wicket Oat and Shadwick both came with this project; `WicketApplication` installs Wicket Oat.
+Keep one of them.
+{{/bothUi}}
