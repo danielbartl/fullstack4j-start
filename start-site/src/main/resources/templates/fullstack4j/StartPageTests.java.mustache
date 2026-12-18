@@ -19,9 +19,13 @@ import org.springframework.context.annotation.Import;
 class StartPageTests {
 
     @Test
-    void rendersTheStartPage(WicketTester tester) {
+    void givenNoComponentsYet_whenTheStartPageOpens_thenItRenders(WicketTester tester) {
+        // given no components yet
+
+        // when
         tester.startPage(StartPage.class);
 
+        // then
         tester.assertRenderedPage(StartPage.class);
     }
 }
