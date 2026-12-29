@@ -34,7 +34,7 @@ class Fullstack4jProjectGenerationConfigurationTests extends AbstractExtensionTe
 	void startersComeWithoutVersionsFromTheBom() {
 		ProjectRequest request = createProjectRequest(BOOT_VERSION, "fullstack4j");
 		assertThat(mavenPom(request)).hasBom("dev.jbaby", "fullstack4j-dependencies", "${fullstack4j.version}")
-			.hasProperty("fullstack4j.version", "0.8.0")
+			.hasProperty("fullstack4j.version", "0.8.1")
 			.hasBomsSize(1)
 			.hasDependency("dev.jbaby", "fullstack4j-spring-boot-starter")
 			.hasDependency("dev.jbaby", "fullstack4j-spring-boot-starter-test", null, "test")
@@ -46,7 +46,7 @@ class Fullstack4jProjectGenerationConfigurationTests extends AbstractExtensionTe
 	@Test
 	void gradleBuildsImportTheBom() {
 		ProjectRequest request = createProjectRequest(BOOT_VERSION, "fullstack4j");
-		assertThat(gradleBuild(request)).contains("set('fullstack4jVersion', \"0.8.0\")")
+		assertThat(gradleBuild(request)).contains("set('fullstack4jVersion', \"0.8.1\")")
 			.contains("mavenBom \"dev.jbaby:fullstack4j-dependencies:${fullstack4jVersion}\"")
 			.contains("testImplementation 'dev.jbaby:fullstack4j-spring-boot-starter-test'");
 	}

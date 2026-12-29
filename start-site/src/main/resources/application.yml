@@ -62,7 +62,7 @@ initializr:
         versionProperty: fullstack4j.version
         mappings:
           - compatibilityRange: "[4.2.0,4.3.0-M1)"
-            version: 0.8.0
+            version: 0.8.1
       datasource-micrometer:
         groupId: net.ttddyy.observation
         artifactId: datasource-micrometer-bom
